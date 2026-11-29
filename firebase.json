@@ -1,0 +1,7 @@
+{
+  "firestore": { "rules": "firestore.rules" },
+  "hosting": {
+    "public": ".",
+    "ignore": ["firebase.json", "firestore.rules", ".firebaserc", "**/*.ps1", "**/*.bat", "LEEME.txt", "**/.*"]
+  }
+}

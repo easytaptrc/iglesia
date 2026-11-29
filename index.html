@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>App Iglesia · Ofrendas</title>
+  <link rel="icon" href="img/logo.jpg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ============ LOGIN ============ -->
+  <section id="login" class="login" hidden>
+    <div class="login-card">
+      <img src="img/logo.jpg" alt="Logo de la iglesia" class="login-logo">
+      <h1>Panel de administración</h1>
+      <p class="muted">Ofrendas, gastos y metas de la iglesia</p>
+      <form id="login-form" autocomplete="on">
+        <label>Usuario
+          <input name="usuario" autocomplete="username" placeholder="Israel" required>
+        </label>
+        <label>Contraseña
+          <input name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <p class="form-error" id="login-error" role="alert"></p>
+        <button class="btn btn-primary btn-block" type="submit">Entrar</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ APP ============ -->
+  <div id="app" class="app" hidden>
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="img/logo.jpg" alt="">
+        <div><strong>App Iglesia</strong><span>Administrador</span></div>
+      </div>
+      <nav class="nav" id="nav"></nav>
+      <button class="nav-item logout" data-action="logout" type="button">
+        <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span>Salir</span>
+      </button>
+    </aside>
+    <main class="main">
+      <div id="demo-banner" class="demo-banner" hidden>Modo demostración: los datos no se guardan.</div>
+      <header class="topbar">
+        <h1 id="view-title">Inicio</h1>
+        <span class="muted" id="today-label"></span>
+      </header>
+      <div id="view"></div>
+    </main>
+  </div>
+
+  <!-- ============ CAMBIO DE CONTRASEÑA ============ -->
+  <div id="pwd-modal" class="modal" hidden>
+    <form class="modal-card" id="pwd-form">
+      <h2 id="pwd-title">Cambiar contraseña</h2>
+      <p class="muted" id="pwd-msg"></p>
+      <label id="pwd-current-wrap">Contraseña actual
+        <input name="actual" type="password" autocomplete="current-password">
+      </label>
+      <label>Nueva contraseña
+        <input name="nueva" type="password" autocomplete="new-password" minlength="8" required>
+      </label>
+      <label>Confirmar nueva contraseña
+        <input name="confirmar" type="password" autocomplete="new-password" minlength="8" required>
+      </label>
+      <p class="form-error" id="pwd-error" role="alert"></p>
+      <div class="row-end">
+        <button type="button" class="btn" id="pwd-cancel">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Guardar contraseña</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
